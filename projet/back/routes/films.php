@@ -54,3 +54,73 @@ function rechercherFilms(string $recherche, int $page = 1): array
 
     return $data['results'] ?? [];
 }
+
+// Va chercher les fiches détaillées de PLUSIEURS films en même temps.
+function detailsPlusieursFilms(array $ids): array
+{
+    global $env;
+
+    $multi   = curl_multi_init();   // "gestionnaire" qui lance plusieurs requêtes à la fois
+    $handles = [];
+
+    foreach ($ids as $id) {
+        $url = 'https://api.themoviedb.org/3/movie/' . (int) $id . '?' . http_build_query([
+                'language'           => 'fr-FR',
+                'append_to_response' => 'credits',   // pour récupérer le réalisateur
+            ]);
+
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT        => 5, // + 5s ca dégage
+            CURLOPT_HTTPHEADER     => [
+                'Authorization: Bearer ' . $env['TOKEN_API'],
+                'accept: application/json',
+            ],
+        ]);
+
+        curl_multi_add_handle($multi, $ch);  // ajoute la requête à la file
+        $handles[$id] = $ch;                 // on garde le handle pour lire la réponse après
+    }
+
+    // Lance toutes les requêtes et attend qu'elles soient terminées
+    do {
+        $statut = curl_multi_exec($multi, $enCours);
+        if ($enCours) {
+            curl_multi_select($multi);       // patiente sans surcharger le processeur
+        }
+    } while ($enCours && $statut === CURLM_OK);
+
+    // Récupère chaque réponse
+    $resultats = [];
+    foreach ($handles as $id => $ch) {
+        if (curl_getinfo($ch, CURLINFO_HTTP_CODE) === 200) {
+            $resultats[$id] = json_decode(curl_multi_getcontent($ch), true);
+        }
+        curl_multi_remove_handle($multi, $ch);
+    }
+    curl_multi_close($multi);
+
+    return $resultats;
+}
+
+// Extrait le(s) réalisateur(s) d'une fiche détaillée
+function trouverRealisateur(array $fiche): string
+{
+    $realisateurs = [];
+    foreach ($fiche['credits']['crew'] ?? [] as $membre) {
+        if (($membre['job'] ?? '') === 'Director') {
+            $realisateurs[] = $membre['name'];
+        }
+    }
+    return implode(', ', $realisateurs);
+}
+
+
+function formaterDuree(?int $minutes): string
+{
+    if (!$minutes) {
+        return '';
+    }
+    return intdiv($minutes, 60) . 'h' . str_pad($minutes % 60, 2, '0', STR_PAD_LEFT);
+}

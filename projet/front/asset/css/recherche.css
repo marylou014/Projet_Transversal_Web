@@ -96,10 +96,25 @@
     margin-bottom: 4px;
 }
 
+/* Ligne année (gauche) + durée (droite) */
+.ligne-chiffre {
+    display: flex;
+    justify-content: space-between;   /* un élément à chaque bord */
+    align-items: center;
+    margin-bottom: 8px;
+}
+
 .annee-film {
     color: var(--primaire);
     font-weight: bold;
-    margin-bottom: 8px;
+}
+
+.temps {
+    background: #d9d4c7;
+    border-radius: 10px;
+    border-color: #01021f;
+    padding: 5px;
+    font-size: 0.85rem;
 }
 
 /* limite le résumé à 4 lignes avec "..." */
@@ -109,6 +124,18 @@
     -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;
     overflow: hidden;
+}
+
+.real-film {
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+}
+
+.genres-film {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: var(--tertiaire);
+    margin-bottom: 8px;
 }
 
 /* ---------- Bouton + ---------- */

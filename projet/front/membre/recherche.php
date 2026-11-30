@@ -8,6 +8,12 @@ $q = trim($_GET['q'] ?? ''); // trim() enlève les espaces début /fin
 
 // Si l'utilisateur a tapé quelque chose => interroge l'API
 $films = $q !== '' ? rechercherFilms($q) : [];
+$films = array_slice($films, 0, 12);   // garde les 12 premiers trop loong si +
+
+// Une seule vague de requêtes parallèles pour tous les films de la page
+$ids     = array_column($films, 'id');
+$details = $ids ? detailsPlusieursFilms($ids) : [];
+
 
 include '../includes/header.php';
 ?>
@@ -39,6 +45,13 @@ include '../includes/header.php';
             <?php else: ?>
                 <section class="liste-films">
                     <?php foreach ($films as $film): ?>
+                        <?php
+                        // Fiche détaillée de CE film (vide si pas marché)
+                        $d = $details[$film['id']] ?? [];
+                        $genres = implode(', ', array_column($d['genres'] ?? [], 'name'));
+                        $temps = formaterDuree($d['runtime'] ?? null);
+                        $real = trouverRealisateur($d);
+                        ?>
 
                         <div class="film-card">
 
@@ -50,8 +63,18 @@ include '../includes/header.php';
 
                             <div class="infos-film">
                                 <h2 class="nom-film"><?= htmlspecialchars($film['title']) ?></h2>
-                                <p class="annee-film"><?= htmlspecialchars(substr($film['release_date'] ?? '', 0, 4)) ?></p>
+                                <p class="real-film"><?= htmlspecialchars($real) ?></p>
+                                <div class="ligne-chiffre">
+                                    <span class="annee-film">
+                                        <?= htmlspecialchars(substr($film['release_date'] ?? '', 0, 4)) ?>
+                                    </span>
+                                    <div class="temps"
+                                        <span class="temps-film"><?= htmlspecialchars($temps) ?></span>
+                                    </div>
+                                </div>
                                 <p class="resume-film"><?= htmlspecialchars($film['overview'] ?? '') ?></p>
+                                <p class="genres-film"><?= htmlspecialchars($genres) ?></p>
+
                             </div>
 
                             <!-- from du bouton ajout qui doit recup les infos films pour les mettres dans la BDD -->

@@ -55,6 +55,8 @@ function rechercherFilms(string $recherche, int $page = 1): array
     return $data['results'] ?? [];
 }
 
+
+
 // Va chercher les fiches détaillées de PLUSIEURS films en même temps.
 function detailsPlusieursFilms(array $ids): array
 {

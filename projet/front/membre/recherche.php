@@ -37,6 +37,14 @@ include '../includes/header.php';
             </form>
         </search>
 
+        <!-- confirmation ajout film -->
+        <?php if (isset($_GET['ajoute'])): ?>
+            <p class="message">Film ajouté à ta bibliothèque !</p>
+        <?php elseif (isset($_GET['erreur'])): ?>
+            <p class="message">Impossible d'ajouter ce film, réessaie.</p>
+        <?php endif; ?>
+
+
         <?php if ($q !== ''): ?>
 
             <?php if (empty($films)): ?>
@@ -78,8 +86,9 @@ include '../includes/header.php';
                             </div>
 
                             <!-- from du bouton ajout qui doit recup les infos films pour les mettres dans la BDD -->
-                            <form action="ajouterFilm.php" method="post" class="form-ajout">
+                            <form action="ajoutFilm.php" method="post" class="form-ajout">
                                 <input type="hidden" name="id_film" value="<?= (int) $film['id'] ?>">
+                                <input type="hidden" name="q" value="<?= htmlspecialchars($q) ?>">
                                 <button type="submit" class="btn-ajout"
                                         title="Ajouter à ma bibliothèque"
                                         aria-label="Ajouter <?= htmlspecialchars($film['title']) ?> à ma bibliothèque">+</button>

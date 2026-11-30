@@ -7,7 +7,7 @@ $env = parse_ini_file(__DIR__ . '/../../.env');
 // Fonction qui cherche des films.
 //  - $recherche : le texte tapé par l'utilisateur
 //  - $page : numéro de page des résultats (1 par défaut)
-//  - renvoie tjrs un tableau
+//  - renvoi tjrs un tableau
 function rechercherFilms(string $recherche, int $page = 1): array
 {
     global $env;

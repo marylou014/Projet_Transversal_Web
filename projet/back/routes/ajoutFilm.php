@@ -11,11 +11,15 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 // la recherche de l'utilisateur qui vient de recherche.php
 $q = $_POST['q'] ?? '';
 
+
 // Récupère l'id du film
 $idTmdb = (int) ($_POST['id_film'] ?? 0);
 
+
 // reprend les info via api (Tmdb)
-$film = $idTmdb > 0 ? detailsFilm($idTmdb) : null;
+$detailsFilm =  $idTmdb > 0 ? detailsPlusieursFilms([$idTmdb]) : [];
+$film = $detailsFilm[$idTmdb] ?? null;
+
 
 // ca marche pas
 if ($film === null || empty($film['id'])) {
@@ -30,17 +34,17 @@ $genres = implode(', ', array_column($film['genres'] ?? [], 'name'));
 
 try {
     // requete préparer sql
-
-    //verif qu'il y est pas déjà
-
     $pdo = db();
+
+    // vérif si déjà en base
+
 
     $req = $pdo->prepare(
         'INSERT INTO Film (id_tmdb, titreFilm, realFilm, genre, temps, resume, afficheURL, anneeFilm)
          VALUES (:id_tmdb, :titreFilm, :realFilm, :genre, :temps, :resume, :afficheURL, :anneeFilm)'
     );
     $req->execute([
-        ':idTmdb'     => $film['id'],
+        ':id_tmdb'     => $film['id'],
         ':titreFilm'  => $film['title'],
         ':realFilm'   => trouverRealisateur($film),
         ':genre'      => $genres,
@@ -50,24 +54,12 @@ try {
         ':anneeFilm'  => $annee,
     ]);
 
-    //ajoute à la bibli de l'utilisateur en a voir
-    /*
-    $req = $pdo->prepare(
-        'INSERT INTO Vue (idUser, idFilm, Statut)
-         VALUES (:utilisateur, :film, :statut)
-         ON DUPLICATE KEY UPDATE id_film = id_film'
-    );
-    $req->execute([
-        ':utilisateur' => $_SESSION['id_utilisateur'],
-        ':film'        => $film['id'],
-        ':statut'      => 'a_voir',
-    ]);
-    */
-
     // tous a marcher
     header('Location: /membre/recherche.php?q=' . urlencode($q) . '&ajoute=1');
 } catch (PDOException $e) {
-    // Problème en base note l'errreur mais l'affice pas 
-    header('Location: /membre/recherche.php?q=' . urlencode($q) . '&erreur=1');
+    // Problème en base note l'errreur mais l'affice pas
+    //header('Location: /membre/recherche.php?q=' . urlencode($q) . '&erreur=1');
+    echo 'Erreur SQL : ' . $e->getMessage();
+
 }
 exit;

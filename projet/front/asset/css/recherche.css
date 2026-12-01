@@ -49,7 +49,16 @@
 
 .message {
     text-align: center;
-    margin-top: 30px;
+    margin-top: 5px;
+    margin-bottom: 40px;
+}
+
+#m-ok {
+    color: var(--tertiaire);
+}
+
+#m-ko {
+    color: var(--primaire);
 }
 
 /* ---------- Grille de cards ---------- */

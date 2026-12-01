@@ -39,9 +39,9 @@ include '../includes/header.php';
 
         <!-- confirmation ajout film -->
         <?php if (isset($_GET['ajoute'])): ?>
-            <p class="message">Film ajouté à ta bibliothèque !</p>
+            <p class="message" id="m-ok">Film ajouté à ta bibliothèque !</p>
         <?php elseif (isset($_GET['erreur'])): ?>
-            <p class="message">Impossible d'ajouter ce film, réessaie.</p>
+            <p class="message" id="m-ko">Impossible d'ajouter ce film, réessaie.</p>
         <?php endif; ?>
 
 

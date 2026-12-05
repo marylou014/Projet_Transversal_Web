@@ -49,12 +49,12 @@ include '../includes/header.php';
                     </div>
                     <div class="bouton-avis">
                         <!-- from du bouton ajout avis qui doit recup les infos pour les mettres dans la BDD -->
-                        <form action="avisForm.php" method="post" class="form-ajout">
-                            <input type="hidden" name="id_film" value="<?= (int) $film['idVue'] ?>">
-                            <button type="submit" class="btn-ajout"
-                                    title="Ajouter à ma bibliothèque"
-                                    aria-label="Ajouter un avis à <?= htmlspecialchars($film['title']) ?>">Noter le film</button>
-                        </form>
+                        <div class="bouton-avis">
+                            <button type="button" class="btn-ajout"
+                                    data-popup="popup-avis"
+                                    data-id_vue="<?= (int) $film['idVue'] ?>"
+                                    data-titre="<?= htmlspecialchars($film['titreFilm']) ?>">Noter le film</button>
+                        </div>
                     </div>
 
                 </article>
@@ -63,6 +63,10 @@ include '../includes/header.php';
     <?php endif; ?>
 
 </main>
+
+<?php include 'avisForm.php'; ?>
+<script src="../asset/js/popup.js"></script>
+
 <footer>
     <?php
     include '../includes/footer.php';

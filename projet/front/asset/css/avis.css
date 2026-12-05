@@ -22,6 +22,10 @@
     background-color: color-mix(in srgb, var(--secondaire) 80%, black);
 }
 /* ===== Form d'avis ===== */
+.titre{
+    text-align: center;
+}
+
 .form-avis {
     display: flex;
     flex-direction: column;
@@ -76,7 +80,7 @@
     cursor: pointer;
     background: #d9d4c7;
     border-radius: 10px;
-    border-color: #01021f;
+    border-color: #d9d4c7;
     padding: 8px;
     font-size: medium;
 }

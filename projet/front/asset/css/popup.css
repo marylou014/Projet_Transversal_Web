@@ -1,0 +1,20 @@
+dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto; /* centre la pop-up */
+    width: min(600px, 90vw);
+    height: fit-content;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 32px;
+    border: none;
+    border-radius: 16px;
+    background-color: var(--fond);
+    color: var(--texte);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+}

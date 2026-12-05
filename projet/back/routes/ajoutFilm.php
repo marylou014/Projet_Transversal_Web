@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $q = $_POST['q'] ?? '';
 
 
-// Récupère l'id du film
+// Récupère l'id du film Tmdb
 $idTmdb = (int) ($_POST['id_film'] ?? 0);
 
 
@@ -24,9 +24,17 @@ $film = $detailsFilm[$idTmdb] ?? null;
 
 
 // ca marche pas
+// ca marche pas
 if ($film === null || empty($film['id'])) {
-    header('Location: /membre/recherche.php?q=' . urlencode($q) . '&erreur=1');
-    exit;
+    echo '<pre>';
+    echo "Echec avant la base\n";
+    echo "POST reçu : ";
+    var_dump($_POST);
+    echo "idTmdb : ";
+    var_dump($idTmdb);
+    echo "Retour API : ";
+    var_dump($detailsFilm);
+    die('</pre>');
 }
 
 // ca marche => recup les valeur
@@ -47,27 +55,11 @@ try {
 
     $idFilm = $req_verif->fetchColumn();
 
-    //si déjà dans la base
-    if ($idFilm !== false ) {
-        echo 'déja dans enregistrer';
-        // ajoute juste dans la base de l'user
-        $req_user = $pdo->prepare(
-            'INSERT INTO Vue ( idUser, idFilm, Statut)
-                VALUES (:idUser, :idFilm, :statut)'
-        );
-
-        $req_user->execute([
-            'idUser' => $user['id'],
-            'idFilm' => $idFilm,
-            'statut' => 'a voir'
-        ]);
-    }
-
-    // si nouveaux
-    else {
+    //si pas déjà dans la base
+    if ($idFilm === false) {
         $req = $pdo->prepare(
             'INSERT INTO Film (id_tmdb, titreFilm, realFilm, genre, temps, resume, afficheURL, anneeFilm)
-         VALUES (:id_tmdb, :titreFilm, :realFilm, :genre, :temps, :resume, :afficheURL, :anneeFilm)'
+     VALUES (:id_tmdb, :titreFilm, :realFilm, :genre, :temps, :resume, :afficheURL, :anneeFilm)'
         );
 
         $req->execute([
@@ -81,16 +73,22 @@ try {
             ':anneeFilm'  => $annee,
         ]);
 
-        // puis ajoute dans la base de l'user
-        $req_user = $pdo->prepare(
-            'INSERT INTO Vue ( idUser, idFilm, Statut)
-                VALUES (:idUser, :idFilm, :statut)'
-        );
+        $idFilm = $pdo->lastInsertId(); // on prend le dernier id
+    }
 
+    //l'user a t il le film dans la base ?
+    $req_deja = $pdo->prepare('SELECT COUNT(*) FROM Vue WHERE idUser = :idUser AND idFilm = :idFilm');
+    $req_deja->execute(['idUser' => $user['id'], 'idFilm' => $idFilm]);
+
+    // non donc: ajoute dans la base de l'user
+    if ((int) $req_deja->fetchColumn() === 0) {
+        $req_user = $pdo->prepare(
+            'INSERT INTO Vue (idUser, idFilm, Statut) VALUES (:idUser, :idFilm, :statut)'
+        );
         $req_user->execute([
             'idUser' => $user['id'],
             'idFilm' => $idFilm,
-            'statut' => 'a voir'
+            'statut' => 'a_voir',
         ]);
     }
 
@@ -100,7 +98,6 @@ try {
 } catch (PDOException $e) {
     // Problème en base note l'errreur mais l'affice pas
     header('Location: /membre/recherche.php?q=' . urlencode($q) . '&erreur=1');
-    echo 'Erreur SQL : ' . $e->getMessage();
 
 }
 exit;

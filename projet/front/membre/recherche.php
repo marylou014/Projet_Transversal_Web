@@ -76,7 +76,7 @@ include '../includes/header.php';
                                     <span class="annee-film">
                                         <?= htmlspecialchars(substr($film['release_date'] ?? '', 0, 4)) ?>
                                     </span>
-                                    <div class="temps"
+                                    <div class="temps">
                                         <span class="temps-film"><?= htmlspecialchars($temps) ?></span>
                                     </div>
                                 </div>

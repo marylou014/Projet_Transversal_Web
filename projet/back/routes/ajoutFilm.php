@@ -24,17 +24,9 @@ $film = $detailsFilm[$idTmdb] ?? null;
 
 
 // ca marche pas
-// ca marche pas
 if ($film === null || empty($film['id'])) {
-    echo '<pre>';
-    echo "Echec avant la base\n";
-    echo "POST reçu : ";
-    var_dump($_POST);
-    echo "idTmdb : ";
-    var_dump($idTmdb);
-    echo "Retour API : ";
-    var_dump($detailsFilm);
-    die('</pre>');
+    header('Location: /membre/recherche.php?q=' . urlencode($q) . '&erreur=1');
+    exit;
 }
 
 // ca marche => recup les valeur

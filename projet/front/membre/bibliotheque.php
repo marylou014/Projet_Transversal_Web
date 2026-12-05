@@ -42,17 +42,19 @@ include '../includes/header.php';
                                     <p class="note-film">
                                         <?= str_repeat('★', $note) ?>
                                         <?php if (!empty($film['coupCoeur'])): ?>
-                                            <span class="coup-coeur" title="Coup de cœur">♥</span>
+                                            <span class="coup-coeur" title="Coup de cœur">❤️</span>
                                         <?php endif; ?>
                                     </p>
                                 <?php endif; ?>
                             </div>
 
                             <p class="infos">
-                                <?= htmlspecialchars(implode(' · ', array_filter([$film['realFilm'],$film['anneeFilm'], $duree, $film['genre']]))) ?>
+                                <?= htmlspecialchars(implode(' · ', array_filter([$film['realFilm'],$film['anneeFilm'], $duree, $film['genre']]))) ?><br>
+                                Vue le : <?= htmlspecialchars($film['date']) ?>
+
                             </p>
                             <p class="avis-film">
-                                <?= nl2br(htmlspecialchars($film['avis'] ?? 'Pas encore d\'avis.')) ?>
+                                <?= nl2br(htmlspecialchars($film['avis'] ?? 'Pas encore d\'avis rédigé.')) ?>
                             </p>
                         </div>
 

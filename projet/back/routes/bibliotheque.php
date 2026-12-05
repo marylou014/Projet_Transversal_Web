@@ -14,7 +14,7 @@ function recupererBibliotheque(int $idUser): array
          LEFT JOIN Avis a  ON a.idVue = v.idVue
          WHERE v.idUser = :idUser 
          AND v.statut = "vu"
-         ORDER BY v.date ASC'
+         ORDER BY v.date DESC'
     );
     $req->execute(['idUser' => $idUser]);
 

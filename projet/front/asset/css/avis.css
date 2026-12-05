@@ -1,0 +1,24 @@
+/* ===== Bouton "Noter le film" dans la page a voir ===== */
+.bouton-avis {
+    display: flex;
+    align-items: flex-end; /* colle le bouton en bas */
+    flex-shrink: 0;
+    padding: 24px;
+}
+
+.btn-ajout {
+    padding: 8px;
+    font-size: medium;
+    font-weight: bold;
+    line-height: 1;
+    color: white;
+    background-color: var(--secondaire);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-ajout:hover {
+    background-color: color-mix(in srgb, var(--secondaire) 80%, black);
+}
+/* ===== Form d'avis ===== */

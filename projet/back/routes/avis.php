@@ -16,7 +16,7 @@ try {
     $req_verif = $pdo->prepare('SELECT idAvis FROM Avis WHERE idVue = :idVue');
 
     $req_verif->execute ([
-        'idVue' => $_POST['idVue']
+        'idVue' => $_POST['id_vue']
     ]);
 
     $idAvis = $req_verif->fetchColumn();

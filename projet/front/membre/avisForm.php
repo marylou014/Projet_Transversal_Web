@@ -4,7 +4,7 @@
 
 <dialog id="popup-avis">
     <h2 class="titre">Votre avis sur <span data-zone="titre"></span> </h2>
-    <form action="" method="post" class="form-avis">
+    <form action="avis.php" method="post" class="form-avis">
             <h2 id="titre-avis"></h2>
             <input type="hidden" name="id_vue" id="id-vue">
 

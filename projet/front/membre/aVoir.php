@@ -19,6 +19,14 @@ include '../includes/header.php';
     <?php if (empty($films)): ?>
         <p class="message">Ta bibliothèque est vide. <a href="recherche.php">Ajoute un film</a></p>
     <?php else: ?>
+
+    <!-- confirmation ajout d'avis -->
+    <?php if (isset($_GET['ajoute'])): ?>
+        <p class="message" id="m-ok">Avis ajouté à ta bibliothèque !</p>
+    <?php elseif (isset($_GET['erreur'])): ?>
+        <p class="message" id="m-ko">Impossible d'ajouter l'avis, réessaie.</p>
+    <?php endif; ?>
+
         <section class="liste-biblio">
             <?php foreach ($films as $film): ?>
                 <?php

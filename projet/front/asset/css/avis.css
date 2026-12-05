@@ -1,0 +1,90 @@
+/* ===== Bouton "Noter le film" dans la page a voir ===== */
+.bouton-avis {
+    display: flex;
+    align-items: flex-end; /* colle le bouton en bas */
+    flex-shrink: 0;
+    padding: 24px;
+}
+
+.btn-ajout {
+    padding: 8px;
+    font-size: medium;
+    font-weight: bold;
+    line-height: 1;
+    color: white;
+    background-color: var(--secondaire);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-ajout:hover {
+    background-color: color-mix(in srgb, var(--secondaire) 80%, black);
+}
+/* ===== Form d'avis ===== */
+.titre{
+    text-align: center;
+}
+
+.form-avis {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-avis h2 {
+    margin: 0 0 8px;
+}
+
+.form-avis label {
+    font-weight: bold;
+}
+
+.form-avis select,
+.form-avis input[type="date"],
+.form-avis textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    margin-bottom: 8px;
+    background-color: white;
+    color: var(--texte);
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.form-avis textarea {
+    resize: vertical;
+}
+
+.form-avis select {
+    color: var(--secondaire); /* étoiles dorées */
+}
+
+.form-avis input[type="checkbox"] {
+    accent-color: var(--primaire);
+}
+
+.form-avis select:focus,
+.form-avis input:focus,
+.form-avis textarea:focus {
+    outline: 2px solid var(--tertiaire);
+}
+
+#fermer-avis {
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    color: #777777;
+    cursor: pointer;
+    background: #d9d4c7;
+    border-radius: 10px;
+    border-color: #d9d4c7;
+    padding: 8px;
+    font-size: medium;
+}
+
+#fermer-avis:hover {
+    background: #c4bdaa;
+}

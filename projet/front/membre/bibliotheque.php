@@ -1,20 +1,67 @@
 <?php
+require_once __DIR__ . '/../../back/routes/bibliotheque.php';
+
+$user  = page_connexion_requise();
+$films = recupererBibliotheque((int) $user['id']);
+
 include '../includes/header.php';
 ?>
 
-<link rel="stylesheet" href="../asset/css/style.css">
-<link rel="stylesheet" href="../asset/css/header.css">
-<link rel="stylesheet" href="../asset/css/footer.css">
+    <link rel="stylesheet" href="../asset/css/style.css">
+    <link rel="stylesheet" href="../asset/css/header.css">
+    <link rel="stylesheet" href="../asset/css/footer.css">
+    <link rel="stylesheet" href="../asset/css/bibliotheque.css">
 
-<body>
-<main>
-    <h1>Ma Bibliothèque</h1>
+    <main>
+        <h1>Ma bibliothèque</h1>
 
+        <?php if (empty($films)): ?>
+            <p class="message">Ta bibliothèque est vide. <a href="recherche.php">Ajoute un film</a></p>
+        <?php else: ?>
+            <section class="liste-biblio">
+                <?php foreach ($films as $film): ?>
+                    <?php
+                    $note  = (int) ($film['note'] ?? 0);
+                    $duree = formaterDuree($film['temps'] !== null ? (int) $film['temps'] : null);
+                    ?>
 
-</main>
-<footer>
-    <?php
-    include '../includes/footer.php';
-    ?>
-</footer>
-</body>
+                    <article class="ligne-film">
+
+                        <?php if (!empty($film['afficheURL'])): ?>
+                            <img class="affiche"
+                                 src="https://image.tmdb.org/t/p/w342<?= htmlspecialchars($film['afficheURL']) ?>"
+                                 alt="Affiche de <?= htmlspecialchars($film['titreFilm']) ?>">
+                        <?php endif; ?>
+
+                        <div class="contenu-film">
+                            <div class="entete-film">
+                                <h2>
+                                    <?= htmlspecialchars($film['titreFilm']) ?>
+                                </h2>
+                                <?php if ($note > 0 || !empty($film['coupCoeur'])): ?>
+                                    <p class="note-film">
+                                        <?= str_repeat('★', $note) ?>
+                                        <?php if (!empty($film['coupCoeur'])): ?>
+                                            <span class="coup-coeur" title="Coup de cœur">❤️</span>
+                                        <?php endif; ?>
+                                    </p>
+                                <?php endif; ?>
+                            </div>
+
+                            <p class="infos">
+                                <?= htmlspecialchars(implode(' · ', array_filter([$film['realFilm'],$film['anneeFilm'], $duree, $film['genre']]))) ?><br>
+                                Vue le : <?= htmlspecialchars($film['date']) ?>
+
+                            </p>
+                            <p class="avis-film">
+                                <?= nl2br(htmlspecialchars($film['avis'] ?? 'Pas encore d\'avis rédigé.')) ?>
+                            </p>
+                        </div>
+
+                    </article>
+                <?php endforeach; ?>
+            </section>
+        <?php endif; ?>
+    </main>
+
+<?php include '../includes/footer.php'; ?>

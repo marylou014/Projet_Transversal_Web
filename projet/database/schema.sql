@@ -48,15 +48,16 @@ CREATE TABLE Utilisateur (
 -- ---------------------------------------------------------------------------
 CREATE TABLE Film (
     idFilm     INT          NOT NULL AUTO_INCREMENT,
+    id_tmdb    INT          NOT NULL,   -- TMDB : id du film dans l'API (unique : un film n'est enregistré qu'une fois)
     titreFilm  VARCHAR(255) NOT NULL,   -- TMDB : title
     realFilm   VARCHAR(150) NOT NULL,   -- TMDB : credits.crew (job = "Director")
-    acteurs    VARCHAR(255) NULL,       -- TMDB : credits.cast
     genre      VARCHAR(45)  NULL,       -- TMDB : genres[].name
     temps      INT          NULL,       -- TMDB : runtime (en minutes)
     resume     LONGTEXT     NULL,       -- TMDB : overview
     afficheURL VARCHAR(255) NOT NULL,   -- TMDB : poster_path (+ URL de base des images)
-    anneeFilm  DATE         NULL,       -- TMDB : release_date
-    PRIMARY KEY (idFilm)
+    anneeFilm  YEAR         NULL,       -- TMDB : release_date (prend que l'année)
+    PRIMARY KEY (idFilm),
+    UNIQUE KEY uq_film_tmdb (id_tmdb)   -- RÈGLE 7 : on retrouve le film déjà en base avec son id TMDB
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
@@ -69,7 +70,7 @@ CREATE TABLE Vue (
     idUser INT         NOT NULL,
     idFilm INT         NOT NULL,
     Statut VARCHAR(45) NOT NULL,
-    `date` DATE        NOT NULL,            -- date d'ajout / de visionnage (entre ` ` car "date" est un mot SQL)
+    `date` DATE        NULL,   -- date de visionnage (entre ` ` car "date" est un mot SQL) on la met que quand vue
     PRIMARY KEY (idVue),
     -- RÈGLES 6 et 7 : un membre n'a qu'UNE ligne par film,
     -- donc un film est soit "vu" soit "à voir", jamais les deux, et jamais en double.
@@ -150,10 +151,10 @@ INSERT INTO Utilisateur (idUser, nomUser, emailUser, mdpUser, Admin) VALUES
 
 -- Films de test. Dans l'appli, ces lignes seront créées automatiquement
 -- depuis l'API TMDB ; ici l'affiche et le résumé sont laissés vides.
-INSERT INTO Film (idFilm, titreFilm, realFilm, genre, temps, afficheURL, anneeFilm) VALUES
-(1, 'Inception',                                 'Christopher Nolan',  'Science-Fiction', 148, '', '2010-07-16'),
-(2, 'Le Fabuleux Destin d''Amélie Poulain',      'Jean-Pierre Jeunet', 'Comédie',         122, '', '2001-04-25'),
-(3, 'Parasite',                                  'Bong Joon-ho',       'Thriller',        132, '', '2019-05-30');
+INSERT INTO Film (idFilm, id_tmdb, titreFilm, realFilm, genre, temps, afficheURL, anneeFilm) VALUES
+(1, 27205,  'Inception',                                 'Christopher Nolan',  'Science-Fiction', 148, '', '2010-07-16'),
+(2, 194,    'Le Fabuleux Destin d''Amélie Poulain',      'Jean-Pierre Jeunet', 'Comédie',         122, '', '2001-04-25'),
+(3, 496243, 'Parasite',                                  'Bong Joon-ho',       'Thriller',        132, '', '2019-05-30');
 -- ('' : deux apostrophes = une apostrophe dans le texte, sinon SQL croit que la chaîne s'arrête)
 
 -- Bibliothèques : alexis a vu Inception et Parasite, veut voir Amélie ;

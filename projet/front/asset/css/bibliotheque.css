@@ -1,0 +1,75 @@
+.liste-biblio {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 24px;
+    color: var(--texte);
+}
+
+.ligne-film {
+    display: flex;
+    min-height: 280px;
+    overflow: hidden; /* l'image suit les coins arrondis */
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.affiche {
+    width: 190px;
+    flex-shrink: 0;    /* l'affiche ne s'écrase pas */
+    object-fit: cover; /* remplit sans déformer */
+}
+
+.contenu-film {
+    flex: 1;
+    padding: 24px;
+}
+
+.entete-film {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.entete-film h2 {
+    margin: 0;
+    font-size: 1.7rem;
+}
+
+.annee {
+    font-weight: normal;
+    color: #777;
+}
+
+.statut-film {
+    padding: 6px 16px;
+    border-radius: 20px;
+    background-color: var(--tertiaire);
+    color: var(--fond);
+    white-space: nowrap;
+}
+
+.contenu-film p {
+    margin: 0 0 12px;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.contenu-film .infos {
+    color: #777;
+    font-size: 1rem;
+}
+
+.contenu-film .note-film {
+    margin-top: 8px;
+    color: var(--secondaire);
+    font-size: 1.6rem;
+}
+
+.coup-coeur {
+    color: var(--primaire);
+}

@@ -1,0 +1,170 @@
+/* ---------- Zone de recherche (centrée) ---------- */
+.zone-recherche {
+    display: block;
+    text-align: center;
+    padding: 50px 20px 30px;
+}
+
+.zone-recherche h1 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.form-recherche {
+    display: flex;
+    max-width: 550px;      /* largeur max de la barre */
+    margin: 0 auto;        /* centre le formulaire */
+    gap: 10px;
+}
+
+.form-recherche input {
+    flex: 1;               /* le champ prend la place restante */
+    padding: 12px 20px;
+    font-size: 1rem;
+    border: 2px solid var(--secondaire);
+    border-radius: 30px;
+    background-color: white;
+    color: var(--texte);
+}
+
+.form-recherche input:focus {
+    outline: none;
+    border-color: var(--primaire);
+}
+
+.btn-submit {
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: white;
+    background-color: var(--primaire);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.btn-submit:hover {
+    opacity: 0.85;
+}
+
+.message {
+    text-align: center;
+    margin-top: 5px;
+    margin-bottom: 40px;
+}
+
+#m-ok {
+    color: var(--tertiaire);
+}
+
+#m-ko {
+    color: var(--primaire);
+}
+
+/* ---------- Grille de cards ---------- */
+.liste-films {
+    display: grid;
+    /* autant de colonnes que possible, chacune d'au moins 200px */
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 20px auto 50px;
+    padding: 0 20px;
+}
+
+.film-card {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;              /* arrondit aussi l'image */
+    color: var(--texte);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* La card ne bouge plus au survol : seul le bouton est cliquable */
+.film-card:hover {
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+/* flex: 1 : le texte prend la place libre, ce qui pousse le bouton tout en bas */
+.infos-film {
+    flex: 1;
+    padding: 12px;
+}
+
+.img-film {
+    width: 100%;
+    aspect-ratio: 2 / 3;           /* format affiche */
+    object-fit: cover;
+}
+
+.nom-film {
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+/* Ligne année (gauche) + durée (droite) */
+.ligne-chiffre {
+    display: flex;
+    justify-content: space-between;   /* un élément à chaque bord */
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.annee-film {
+    color: var(--primaire);
+    font-weight: bold;
+}
+
+.temps {
+    background: #d9d4c7;
+    border-radius: 10px;
+    border-color: #01021f;
+    padding: 5px;
+    font-size: 0.85rem;
+}
+
+/* limite le résumé à 4 lignes avec "..." */
+.resume-film {
+    font-size: 0.85rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.real-film {
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+}
+
+.genres-film {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: var(--tertiaire);
+    margin-bottom: 8px;
+}
+
+/* ---------- Bouton + ---------- */
+.form-ajout {
+    padding: 0 12px 12px;
+}
+
+.btn-ajout {
+    width: 100%;
+    padding: 8px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    line-height: 1;
+    color: white;
+    background-color: var(--secondaire);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-ajout:hover {
+    background-color: color-mix(in srgb, var(--secondaire) 80%, black);
+}

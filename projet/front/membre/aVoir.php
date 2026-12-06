@@ -15,7 +15,8 @@ include '../includes/header.php';
 
 <body>
 <main>
-    <h1>Mes Films à voir</h1>
+    <br><h1 class="LEtitre">Mes Films à voir</h1><br>
+
     <?php if (empty($films)): ?>
         <p class="message">Ta bibliothèque est vide. <a href="recherche.php">Ajoute un film</a></p>
     <?php else: ?>

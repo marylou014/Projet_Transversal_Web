@@ -25,3 +25,7 @@ main {
     flex: 1;
     width: 100%;
 }
+
+.LEtitre{
+    text-align: center;
+}

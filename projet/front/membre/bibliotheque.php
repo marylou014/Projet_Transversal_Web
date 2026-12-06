@@ -15,7 +15,7 @@ include '../includes/header.php';
     <link rel="stylesheet" href="../asset/css/bibliotheque.css">
 
     <main>
-        <h1>Ma bibliothèque</h1>
+        <br><h1 class="LEtitre">Ma bibliothèque</h1><br>
 
         <?php if (empty($films)): ?>
             <p class="message">Ta bibliothèque est vide. <a href="recherche.php">Ajoute un film</a></p>

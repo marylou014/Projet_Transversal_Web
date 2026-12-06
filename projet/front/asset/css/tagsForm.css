@@ -1,0 +1,80 @@
+/* Fenêtre */
+#popup-tags {
+    border: none;
+    border-radius: 12px;
+    padding: 24px;
+    width: min(420px, 90vw);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+    background: #fff;
+    color: #222;
+    font-family: inherit;
+}
+
+/* Fond assombri derrière le popup */
+#popup-tags::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+/* Titre */
+#popup-tags .titre {
+    margin: 0 0 16px;
+    font-size: 1.3rem;
+}
+
+/* Formulaire */
+.form-tags {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-tags label {
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.form-tags select,
+.form-tags input[type="text"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-tags select:focus,
+.form-tags input[type="text"]:focus {
+    outline: 2px solid var(--tertiaire);
+    border-color: transparent;
+}
+
+/* Boutons */
+.form-tags button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+}
+
+.form-tags button:hover {
+    opacity: 0.85;
+}
+
+.form-tags button:active {
+    transform: scale(0.98);
+}
+
+.btn-ajout {
+    background: var(--tertiaire);
+    color: #fff;
+}
+
+/* Bouton Annuler */
+.form-tags button[data-fermer] {
+    background: #eee;
+    color: #333;
+    margin-top: 12px;
+}

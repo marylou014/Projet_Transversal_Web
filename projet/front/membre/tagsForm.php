@@ -1,9 +1,10 @@
 <link rel="stylesheet" href="../asset/css/popup.css">
+<link rel="stylesheet" href="../asset/css/tagsForm.css">
 
 <dialog id="popup-tags">
     <h2 class="titre">Tags de <span data-zone="titre"></span></h2>
 
-    <form action="tags.php" method="post" class="form-tags">
+    <form action="ajoutTags.php" method="post" class="form-tags">
         <input type="hidden" name="id_vue">
 
         <!-- Choisir un tag existant -->
@@ -14,7 +15,7 @@
                 <option value="<?= (int) $tag['idTags'] ?>"><?= htmlspecialchars($tag['nomTags']) ?></option>
             <?php endforeach; ?>
         </select>
-        <button type="submit" name="action" value="poser" class="btn-ajout">Ajouter ce tag</button>
+        <button type="submit" name="action" value="ajout" class="btn-ajout">Ajouter ce tag</button>
 
         <!-- Ou en créer un -->
         <label for="nouveau-tag">Ou un nouveau tag</label>

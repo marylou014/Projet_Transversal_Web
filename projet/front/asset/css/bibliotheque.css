@@ -73,3 +73,40 @@
 .coup-coeur {
     color: var(--primaire);
 }
+
+/* Zone des tags, en bas de la card */
+.tags-film {
+    display: flex;
+    flex-wrap: wrap;      /* passe à la ligne s'il y a beaucoup de tags */
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+/* Un tag : contour + texte de la même couleur, fond plus clair */
+.tag {
+    color: var(--tertiaire);
+    border: 1px solid var(--tertiaire);
+    background-color: rgba(30, 58, 138, 0.12);  /* même bleu, très transparent */
+    border-radius: 999px;                        /* forme arrondie */
+    padding: 2px 10px;
+    font-size: 0.8rem;
+}
+
+/* Le bouton + : même style, en rond */
+.btn-tag {
+    color: var(--tertiaire);
+    border: 1px solid var(--tertiaire);     /* pointillés pour le distinguer */
+    background: #cccccc;
+    border-radius: 999px;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.btn-tag:hover {
+    background-color: rgba(30, 58, 138, 0.12);
+}

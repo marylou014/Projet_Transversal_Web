@@ -3,6 +3,8 @@ require_once __DIR__ . '/../../back/routes/bibliotheque.php';
 
 $user  = page_connexion_requise();
 $films = recupererBibliotheque((int) $user['id']);
+$tagsParVue = recupererTags((int) $user['id']);
+$tags = recupererToutTags((int) $user['id']);
 
 include '../includes/header.php';
 ?>
@@ -13,7 +15,7 @@ include '../includes/header.php';
     <link rel="stylesheet" href="../asset/css/bibliotheque.css">
 
     <main>
-        <h1>Ma bibliothèque</h1>
+        <br><h1 class="LEtitre">Ma bibliothèque</h1><br>
 
         <?php if (empty($films)): ?>
             <p class="message">Ta bibliothèque est vide. <a href="recherche.php">Ajoute un film</a></p>
@@ -53,6 +55,14 @@ include '../includes/header.php';
                                 Vue le : <?= htmlspecialchars($film['date']) ?>
 
                             </p>
+                            <div class="tags-film">
+                                <?php foreach ($tagsParVue[$film['idVue']] ?? [] as $tag): ?>
+                                    <span class="tag"><?= htmlspecialchars($tag['nomTags']) ?></span>
+                                <?php endforeach; ?>
+                                <button type="button" class="btn-tag"
+                                        data-popup="popup-tags"
+                                        data-id_vue="<?= (int) $film['idVue'] ?>">+</button>
+                            </div>
                             <p class="avis-film">
                                 <?= nl2br(htmlspecialchars($film['avis'] ?? 'Pas encore d\'avis rédigé.')) ?>
                             </p>
@@ -63,5 +73,8 @@ include '../includes/header.php';
             </section>
         <?php endif; ?>
     </main>
+
+<?php include 'tagsForm.php'; ?>
+<script src="../asset/js/popup.js"></script>
 
 <?php include '../includes/footer.php'; ?>

@@ -15,12 +15,10 @@
 
             <!-- LOGO & NOM -->
             <div class="zone-logo">
-                <a href="index.php">
                     <!-- logo -->
                     <div class="logo-header">
                         <img src="../asset/img/logo_simple_noBG.png" alt="logo">
                     </div>
-                </a>
             </div>
 
             <!-- NAVIGATION PRINCIPALE -->

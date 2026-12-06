@@ -27,8 +27,6 @@
             <label for="commentaire">Ton avis</label>
             <textarea name="commentaire" id="commentaire" rows="5"></textarea>
 
-
-
             <button type="submit" class="btn-ajout">Enregistrer</button>
             <button type="button" id="fermer-avis" data-fermer>Annuler</button>
     </form>

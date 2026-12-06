@@ -20,3 +20,40 @@ function recupererBibliotheque(int $idUser): array
 
     return $req->fetchAll(PDO::FETCH_ASSOC);
 }
+
+function recupererTags(int $idUser): array
+{
+    $req = db()->prepare(
+        'SELECT Ft.idVue, t.idTags, t.nomTags
+         FROM Film_tag Ft
+         JOIN Tags t ON Ft.idTags = t.idTags
+         JOIN Vue v  ON Ft.idVue = v.idVue
+         WHERE t.idUser = :idUser2
+         AND v.idUser = :idUser
+         ORDER BY t.nomTags'
+    );
+    $req->execute([
+        'idUser'  => $idUser,
+        'idUser2' => $idUser, // requete préparer peut avoir qu'un seul nom de var
+    ]);
+
+    // On range les tags par film
+    $tagsParVue = [];
+    foreach ($req->fetchAll(PDO::FETCH_ASSOC) as $ligne) {
+        $tagsParVue[$ligne['idVue']][] = [
+            'idTags'  => $ligne['idTags'],
+            'nomTags' => $ligne['nomTags'],
+        ];
+    }
+
+    return $tagsParVue;
+}
+
+// Tous les tags d'un membre (pour la liste du popup)
+function recupererToutTags(int $idUser): array
+{
+    $req = db()->prepare('SELECT idTags, nomTags FROM Tags WHERE idUser = :idUser ORDER BY nomTags');
+    $req->execute(['idUser' => $idUser]);
+
+    return $req->fetchAll(PDO::FETCH_ASSOC);
+}

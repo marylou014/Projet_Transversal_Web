@@ -2,6 +2,8 @@
 
 // Charge la fonction rechercherFilms().
 require_once __DIR__ . '/../../back/routes/films.php';
+// charges les fonctions pour les details
+require_once __DIR__ . '/../../back/routes/filmAvis.php';
 
 // Récupère ce que l'utilisateur a tapé dans le champ
 $q = trim($_GET['q'] ?? ''); // trim() enlève les espaces début /fin
@@ -14,6 +16,10 @@ $films = array_slice($films, 0, 12);   // garde les 12 premiers trop loong si +
 $ids     = array_column($films, 'id');
 $details = $ids ? detailsPlusieursFilms($ids) : [];
 
+// Notes moyennes + derniers avis des autres users
+$stats     = $ids ? statsAvisFilms($ids) : [];
+$avisFilms = $ids ? derniersAvisFilms($ids) : [];
+
 
 include '../includes/header.php';
 ?>
@@ -21,7 +27,9 @@ include '../includes/header.php';
 <link rel="stylesheet" href="../asset/css/style.css">
 <link rel="stylesheet" href="../asset/css/header.css">
 <link rel="stylesheet" href="../asset/css/footer.css">
-    <link rel="stylesheet" href="../asset/css/recherche.css">
+<link rel="stylesheet" href="../asset/css/recherche.css">
+<link rel="stylesheet" href="../asset/css/popup.css">
+<link rel="stylesheet" href="../asset/css/filmDetails.css">
 
     <main>
         <search class="zone-recherche">
@@ -83,6 +91,10 @@ include '../includes/header.php';
                                 <p class="resume-film"><?= htmlspecialchars($film['overview'] ?? '') ?></p>
                                 <p class="genres-film"><?= htmlspecialchars($genres) ?></p>
 
+                                <!-- btn de la pop-up détails de CE film -->
+                                <button type="button" class="btn-details"
+                                        data-popup="popup-film-<?= (int) $film['id'] ?>">...</button>
+
                             </div>
 
                             <!-- from du bouton ajout qui doit recup les infos films pour les mettres dans la BDD -->
@@ -95,6 +107,7 @@ include '../includes/header.php';
                             </form>
 
                         </div>
+                        <?php include 'film.php'; ?>
 
                     <?php endforeach; ?>
                 </section>
@@ -103,4 +116,5 @@ include '../includes/header.php';
         <?php endif; ?>
     </main>
 
+<script src="../asset/js/popup.js"></script>
 <?php include '../includes/footer.php'; ?>

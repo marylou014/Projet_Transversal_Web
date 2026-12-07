@@ -8,7 +8,7 @@ Projet transversal réalisé par **Marylou Dumas** et **Alexis Andries** (EPSI, 
 
 ---
 
-## 🎯 Objectifs
+## Objectifs
 
 1. **Ajouter** les films qu'on a vus, alimentés automatiquement par l'API TMDB.
 2. **Catégoriser** : bibliothèque personnelle, films à voir, notes, avis et tags.
@@ -159,7 +159,7 @@ Les règles de gestion sont appliquées directement par la base (clés uniques, 
 
 ---
 
-## 🚀 Installation
+## Installation
 
 Le projet tourne sur la VM du projet (PHP + MariaDB), avec le dossier `projet/` placé dans `/opt/projet`.
 
